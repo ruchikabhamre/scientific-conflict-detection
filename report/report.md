@@ -1,6 +1,6 @@
 # Assignment 1 – Detecting Scientific Conflicts with Prompting
 
-Ruchika Bhamre · Matriculation no. 434183 · Repository: <ADD GIT URL>
+Ruchika Bhamre · Matriculation no. 434183 · Repository: https://github.com/ruchikabhamre/scientific-conflict-detection
 
 ## 1. Paper pairs and how I found them
 
