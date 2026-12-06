@@ -1,0 +1,45 @@
+You are given the abstracts of two scientific papers, Paper A and Paper B, that address the same research question.
+
+Identify the main scientific conflict between them.
+
+Choose conflict_type from exactly one of these categories:
+{{CATEGORIES}}
+
+Here are two worked examples (invented papers, for illustration only).
+
+Example 1
+Paper A: "In a randomised trial with 80 adults, a 12-week mindfulness course reduced self-reported stress scores by 40% compared with a waiting-list control."
+Paper B: "In a pre-registered multi-site trial with 2,100 adults, the same 12-week mindfulness course reduced stress scores by 6% compared with an active control (health education)."
+Output:
+{
+  "conflicting_claim": "A 12-week mindfulness course substantially reduces stress.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "Both papers find that the course lowers stress, so the direction of the effect agrees. Paper A reports a 40% reduction in a small trial against a waiting list, while Paper B reports only 6% in a large trial against an active control. The disagreement is about the size of the effect, which is likely inflated in the small trial with a weak control."
+}
+
+Example 2
+Paper A: "Among hospitalised elderly patients, vitamin D supplementation did not reduce fracture rates over one year."
+Paper B: "Among healthy adults aged 30-50 with vitamin D deficiency, supplementation reduced fracture rates by 25% over five years."
+Output:
+{
+  "conflicting_claim": "Vitamin D supplementation reduces fracture risk.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A finds no benefit and Paper B finds a clear benefit, which looks like a contradiction. However, the populations (hospitalised elderly patients versus deficient middle-aged adults) and follow-up periods (one versus five years) are different. The results may both be true for their own populations, so the conflict comes mainly from the difference in scope."
+}
+
+Now analyse the real papers.
+
+<paper_a>
+{{PAPER_A}}
+</paper_a>
+
+<paper_b>
+{{PAPER_B}}
+</paper_b>
+
+Return only a JSON object with exactly these keys, and no other text:
+{
+  "conflicting_claim": "the main claim on which the papers disagree (one sentence)",
+  "conflict_type": "one category name from the list above",
+  "explanation": "two to four sentences explaining the disagreement"
+}

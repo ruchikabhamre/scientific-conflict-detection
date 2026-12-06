@@ -1,0 +1,22 @@
+{
+  "pair_id": "bhamre-pair3",
+  "domain": "psychology / economics (subjective well-being)",
+  "paper_a": {
+    "title": "High income improves evaluation of life but not emotional well-being",
+    "authors": "Daniel Kahneman, Angus Deaton",
+    "year": 2010,
+    "doi_or_url": "https://doi.org/10.1073/pnas.1011492107"
+  },
+  "paper_b": {
+    "title": "Experienced well-being rises with income, even above $75,000 per year",
+    "authors": "Matthew A. Killingsworth",
+    "year": 2021,
+    "doi_or_url": "https://doi.org/10.1073/pnas.2016976118"
+  },
+  "conflicting_claim": "Experienced (emotional) well-being stops rising with income above roughly $75,000 per year.",
+  "conflict_type": "contradictory_results",
+  "acceptable_alternative_types": ["methodological_disagreement"],
+  "evidence_a": "Results, Fig. 1 and Table 2: in more than 450,000 Gallup-Healthways responses (2008-2009), positive affect, blue affect and stress (yes/no questions about emotions yesterday) do not differ between the top two income groups, so emotional well-being 'satiates' at about $75,000/y, while life evaluation (Cantril ladder) keeps rising.",
+  "evidence_b": "Results and Discussion, Fig. 1: 1,725,994 real-time experience-sampling reports from 33,391 employed US adults; experienced well-being rises linearly with log(income) with the same slope below and above $80,000/y (b = 0.109 vs b = 0.110, both P < 0.00001). The Discussion attributes the earlier plateau to the binary (yes/no) measure: more than 70-80% of responses were already at the ceiling, while only 5.5% were at the ceiling on the continuous scale used here.",
+  "explanation": "Paper A finds that emotional well-being plateaus above about $75,000 a year, while Paper B finds that experienced well-being keeps rising with log(income) with no plateau. The two results directly contradict each other on the same question, but they use different measures: retrospective yes/no reports about yesterday versus real-time ratings on a continuous scale. Paper B argues that the ceiling effect of the binary scale produced the plateau in Paper A."
+}

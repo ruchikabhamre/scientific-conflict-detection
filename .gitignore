@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+.env
+# full-text PDFs are linked in gold_labels/*.json instead of committed
+Pair1/
+Pair2/
+Pair3/
+*.pdf
+outputs/mock/
+results/mock_*

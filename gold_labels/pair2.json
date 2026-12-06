@@ -1,0 +1,22 @@
+{
+  "pair_id": "bhamre-pair2",
+  "domain": "psychology (parapsychology / replication)",
+  "paper_a": {
+    "title": "Feeling the Future: Experimental Evidence for Anomalous Retroactive Influences on Cognition and Affect",
+    "authors": "Daryl J. Bem",
+    "year": 2011,
+    "doi_or_url": "https://doi.org/10.1037/a0021524"
+  },
+  "paper_b": {
+    "title": "Failing the Future: Three Unsuccessful Attempts to Replicate Bem's 'Retroactive Facilitation of Recall' Effect",
+    "authors": "Stuart J. Ritchie, Richard Wiseman, Christopher C. French",
+    "year": 2012,
+    "doi_or_url": "https://doi.org/10.1371/journal.pone.0033423"
+  },
+  "conflicting_claim": "Practising a subset of words after a surprise recall test retroactively improves recall of those words on the earlier test (retroactive facilitation of recall, i.e. precognition).",
+  "conflict_type": "replication_failure",
+  "acceptable_alternative_types": [],
+  "evidence_a": "Experiment 9 (Retroactive Facilitation of Recall II), Results and Discussion: n = 50, mean DR% = 4.21%, t(49) = 2.96, p = .002, d = 0.42 (largest effect of the nine experiments; summarised in Table 7).",
+  "evidence_b": "Methods and Results, Table 1: three pre-registered replications at Edinburgh, Goldsmiths and Hertfordshire using Bem's procedure and software, n = 50 each; none significant; combined n = 150, mean DR% = -1.03%, t = -0.97, p = .83 (one-tailed). The Discussion reports 99.92% combined power to detect d = 0.42.",
+  "explanation": "Paper A reports a significant retroactive recall effect (d = 0.42) in its Experiment 9. Paper B repeated that exact experiment three times, pre-registered and with enough power, and found no effect at all (combined p = .83). Because the procedure was the same, this is a straightforward failure to replicate rather than a difference in method or scope."
+}

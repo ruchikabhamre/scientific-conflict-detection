@@ -1,0 +1,21 @@
+You are given the abstracts of two scientific papers, Paper A and Paper B, that address the same research question.
+
+Identify the main scientific conflict between them.
+
+Choose conflict_type from exactly one of these categories:
+{{CATEGORIES}}
+
+<paper_a>
+{{PAPER_A}}
+</paper_a>
+
+<paper_b>
+{{PAPER_B}}
+</paper_b>
+
+Return only a JSON object with exactly these keys, and no other text:
+{
+  "conflicting_claim": "the main claim on which the papers disagree (one sentence)",
+  "conflict_type": "one category name from the list above",
+  "explanation": "two to four sentences explaining the disagreement"
+}
