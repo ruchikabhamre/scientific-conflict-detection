@@ -9,3 +9,4 @@ Pair3/
 *.pdf
 outputs/mock/
 results/mock_*
+!report/report.pdf

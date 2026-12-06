@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.4em}{}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\ct}[1]{\texttt{\small #1}}
+\pagestyle{plain}
+
+\begin{document}
+
+{\Large\bfseries Assignment 1 -- Detecting Scientific Conflicts with Prompting}\\[2pt]
+Ruchika Bhamre \textbullet{} Matriculation no.\ 434183 \textbullet{} Engineering with Generative AI, WS 2026/27\\
+Repository: \url{https://github.com/ruchikabhamre/scientific-conflict-detection}
+
+\section{Paper pairs and why they disagree}
+I searched for replication studies and re-evaluations that name an earlier result in their title, and chose
+pairs from three fields that show three different kinds of disagreement. All six papers are openly available as PDFs.
+Full bibliographic details and evidence are in \ct{gold\_labels/pair1--3.json}.
+
+\smallskip
+{\small
+\begin{tabularx}{\textwidth}{@{}l p{3.4cm} X p{2.5cm}@{}}
+\toprule
+ & Papers (A vs.\ B) & Why it is a real disagreement & Gold type \\
+\midrule
+1 & He et al.\ 2017 (NCF) vs.\ Rendle et al.\ 2020 & Same datasets (MovieLens 1M, Pinterest), metrics and protocol. A: NeuMF beats MF (Sec.~4.2, Fig.~4). B: a properly tuned dot-product MF beats NeuMF (Sec.~3.3, Table~1: HR@10 0.729 vs.\ 0.709). & methodological\_\allowbreak disagreement \\
+2 & Bem 2011 vs.\ Ritchie, Wiseman \& French 2012 & A, Exp.~9: retroactive facilitation of recall, $d=0.42$, $p=.002$. B: three pre-registered exact replications, $n=150$, combined $p=.83$. & replication\_failure \\
+3 & Kahneman \& Deaton 2010 vs.\ Killingsworth 2021 & A: emotional well-being plateaus at about \$75k/year. B: it rises linearly with log(income), same slope above \$80k; B attributes A's plateau to a yes/no measure with a ceiling effect. & contradictory\_\allowbreak results \\
+\bottomrule
+\end{tabularx}}
+
+\section{Method and prompts}
+Each prompt gives the two abstracts in \ct{<paper\_a>} and \ct{<paper\_b>} tags plus the six conflict categories,
+and asks for JSON with \ct{conflicting\_claim}, \ct{conflict\_type} and \ct{explanation}. The texts are identical for
+all strategies, so only the prompt changes. Model: \textbf{Qwen 2.5 7B Instruct}, run locally with Ollama
+(temperature 0, seed 42). Full prompt texts are in \ct{prompts/}; each output file stores the exact prompt.
+\begin{itemize}
+\item \textbf{S1 zero-shot:} direct instruction and category list; ``return only JSON''.
+\item \textbf{S2 few-shot:} S1 plus two worked examples with invented papers (an effect-size and a scope-mismatch case), so the examples do not give away my answers.
+\item \textbf{S3 structured comparison:} the model first lists question, data, method and finding for each paper, compares them, decides the cause, then outputs the JSON.
+\end{itemize}
+
+\section{Results}
+Type correct is checked automatically (``partial'' = an alternative type accepted in the gold file); claim and explanation (1--5) are judged by hand.
+
+\smallskip
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+Pair & Strategy & Gold type & Predicted type & Type & Claim & Expl. \\
+\midrule
+1 & S1 zero-shot  & methodological\_disagr. & contradictory\_results       & no      & partial & 3 \\
+1 & S2 few-shot   & methodological\_disagr. & methodological\_disagr.      & yes     & yes     & 4 \\
+1 & S3 structured & methodological\_disagr. & contradictory\_results       & no      & partial & 2 \\
+2 & S1 zero-shot  & replication\_failure    & replication\_failure         & yes     & yes     & 4 \\
+2 & S2 few-shot   & replication\_failure    & replication\_failure         & yes     & partial & 3 \\
+2 & S3 structured & replication\_failure    & replication\_failure         & yes     & yes     & 4 \\
+3 & S1 zero-shot  & contradictory\_results  & contradictory\_results       & yes     & partial & 3 \\
+3 & S2 few-shot   & contradictory\_results  & contradictory\_results       & yes     & partial & 3 \\
+3 & S3 structured & contradictory\_results  & methodological\_disagr.      & partial & yes     & 2 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Summary:} S1: 2/3 types, mean expl.\ 3.3 \quad S2: 3/3, 3.3 \quad S3: 1/3 (+1 partial), 2.7} & & & \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\textbf{Few-shot worked best:} it was the only strategy with all three types right, and the only one that named
+hyperparameter tuning as the cause in pair~1, because its examples show that a disagreement can come from \emph{how}
+a study was run. Pair~2 was easy for all strategies, since Paper~B's abstract says ``attempts to exactly replicate''.
+The structured comparison was weakest: the extra reasoning added no new information, and the small model filled the gaps with guesses.
+
+\section{Failure case}
+\textbf{Pair 1, S3 structured comparison.} The model predicted \ct{contradictory\_results} instead of
+\ct{methodological\_\allowbreak disagreement}. In its own analysis it notes that Paper~B's data is ``not explicitly stated, but likely
+similar to Paper~A'' and that the papers are ``not testing the same hypothesis with the same methods'', yet it still picks
+\ct{contradictory\_results}, and its claim (``the effectiveness of using an MLP \ldots\ compared to the dot product'') is vague.
+\emph{Likely causes:} (1) \textbf{missing evidence} -- neither abstract says that Paper~B reused the same datasets and
+protocol or how the baseline was tuned, so the model cannot see that baseline tuning is the only real difference;
+(2) \textbf{overlapping categories} -- ``opposite findings'' is the most visible feature, and a 7B model falls back to that
+label even when its reasoning points elsewhere. Zero-shot made the same error; only few-shot got it right.
+\textbf{A related failure} (pair~3, S3): the claim is correct, but the explanation blames the ``smaller dataset''. The real
+reason given by Paper~B -- A's yes/no questions put most answers at the ceiling, B used a continuous scale -- is in
+neither abstract, so the model invented a plausible one.
+
+\section{Can a conflict be identified from abstracts alone?}
+Partly. The abstracts show \emph{that} the papers disagree and roughly \emph{on what}; in pairs 2 and 3 Paper~B even
+names the finding it contradicts. But they lack the evidence that explains \emph{why}, which is needed to choose between overlapping categories:
+\begin{itemize}
+\item \textbf{Pair 1:} no baselines, datasets or numbers in either abstract; the tuning details (Rendle Sec.~3.2) and result tables are missing.
+\item \textbf{Pair 2:} Bem's abstract summarises all nine experiments ($d=0.22$) and never mentions Experiment~9 ($d=0.42$), the one that was replicated, so procedure and power cannot be compared.
+\item \textbf{Pair 3:} neither abstract mentions the yes/no vs.\ continuous measurement or the ceiling effect -- the most likely cause of the conflict.
+\end{itemize}
+Methods sections, result tables and the authors' own discussion of the conflict are exactly what retrieval over the full papers (RAG) should add in Assignment~2.
+
+\section{Use of AI tools}
+I used Claude Code (Anthropic) as a coding assistant to write \ct{run.py} and \ct{evaluate.py}, extract the abstracts
+from the PDFs, set up the local Ollama model, and draft the gold-label files, the manual scores and the report text.
+I checked the gold labels against the papers (sections, tables and numbers) and reviewed the manual scores and the
+failure-case analysis, and I take responsibility for them. The LLM evaluated was Qwen 2.5 7B (via Ollama).
+
+\end{document}
